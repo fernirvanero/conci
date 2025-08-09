@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cargar Archivos - Sistema Conciliación</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Proceso de Conciliación</h1>
+        <nav>
+            <a href="{{ url_for('main.dashboard') }}">Inicio</a>
+            <a href="{{ url_for('main.upload') }}">Conciliar</a>
+            <a href="{{ url_for('main.concepts') }}">Conceptos</a>
+            <a href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <main>
+        <form method="POST" enctype="multipart/form-data">
+            <h2>Cargar Archivos</h2>
+            
+            <div class="form-group">
+                <label for="libro_mayor">Libro Mayor (Excel)</label>
+                <input type="file" id="libro_mayor" name="libro_mayor" accept=".xlsx" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="resumen_bancario">Resumen Bancario (Excel)</label>
+                <input type="file" id="resumen_bancario" name="resumen_bancario" accept=".xlsx" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="pendientes_anterior">Pendientes Mes Anterior (Opcional)</label>
+                <input type="file" id="pendientes_anterior" name="pendientes_anterior" accept=".xlsx">
+            </div>
+            
+            <button type="submit">Iniciar Conciliación</button>
+        </form>
+        
+        <div class="progress-container">
+            <h3>Progreso de Conciliación</h3>
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar" style="width: 0%;"></div>
+            </div>
+            <p id="progress-status">Esperando inicio...</p>
+        </div>
+    </main>
+    
+    <script>
+        // Actualizar barra de progreso cada 2 segundos
+        setInterval(() => {
+            fetch('/get_progress')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('progress-bar').style.width = data.progress + '%';
+                    document.getElementById('progress-status').innerText = data.status;
+                });
+        }, 2000);
+    </script>
+</body>
+</html>

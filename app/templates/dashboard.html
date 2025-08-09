@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Sistema Conciliación</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Bienvenido, {{ name }}</h1>
+        <nav>
+            <a href="{{ url_for('main.dashboard') }}">Inicio</a>
+            <a href="{{ url_for('main.upload') }}">Conciliar</a>
+            <a href="{{ url_for('main.concepts') }}">Conceptos</a>
+            <a href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <main>
+        <section class="dashboard-cards">
+            <div class="card">
+                <h2>Iniciar Conciliación</h2>
+                <p>Comience un nuevo proceso de conciliación bancaria</p>
+                <a href="{{ url_for('main.upload') }}" class="btn">Comenzar</a>
+            </div>
+            <div class="card">
+                <h2>Administrar Conceptos</h2>
+                <p>Gestionar mapeo de conceptos bancarios</p>
+                <a href="{{ url_for('main.concepts') }}" class="btn">Gestionar</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

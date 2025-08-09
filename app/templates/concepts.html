@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Conceptos - Sistema Conciliación</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Administración de Conceptos</h1>
+        <nav>
+            <a href="{{ url_for('main.dashboard') }}">Inicio</a>
+            <a href="{{ url_for('main.upload') }}">Conciliar</a>
+            <a href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <main>
+        <div class="concepts-container">
+            <h2>Agregar Nuevo Concepto</h2>
+            <form method="POST">
+                <div class="form-group">
+                    <label for="description">Descripción Bancaria</label>
+                    <input type="text" id="description" name="description" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="movement_type">Tipo de Movimiento</label>
+                    <select id="movement_type" name="movement_type" required>
+                        <option value="gastos">Gastos</option>
+                        <option value="transferencia">Transferencia</option>
+                        <option value="deposito">Depósito</option>
+                        <option value="cheque">Cheque</option>
+                        <option value="tarjetas">Tarjetas</option>
+                        <option value="sueldos">Sueldos</option>
+                    </select>
+                </div>
+                
+                <button type="submit">Agregar Concepto</button>
+            </form>
+            
+            <h2>Conceptos Existentes</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Descripción</th>
+                        <th>Tipo de Movimiento</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mapping in mappings %}
+                    <tr>
+                        <td>{{ mapping.description }}</td>
+                        <td>{{ mapping.movement_type }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

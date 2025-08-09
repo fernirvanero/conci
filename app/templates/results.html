@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Resultados - Sistema Conciliación</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Resultados de Conciliación</h1>
+        <nav>
+            <a href="{{ url_for('main.dashboard') }}">Inicio</a>
+            <a href="{{ url_for('main.upload') }}">Nueva Conciliación</a>
+            <a href="{{ url_for('auth.logout') }}">Cerrar Sesión</a>
+        </nav>
+    </header>
+    <main>
+        <div class="results-summary">
+            <div id="chart"></div>
+            <script>
+                var data = [{
+                    values: [{{ conciliados }}, {{ pendientes }}, {{ no_conciliados }}],
+                    labels: ['Conciliados', 'Pendientes', 'No Conciliados'],
+                    type: 'pie',
+                    marker: {
+                        colors: ['#4CAF50', '#FF9800', '#F44336']
+                    }
+                }];
+                
+                var layout = {
+                    title: 'Resultados de Conciliación',
+                    height: 400,
+                    width: 500
+                };
+                
+                Plotly.newPlot('chart', data, layout);
+            </script>
+            
+            <div class="actions">
+                <a href="{{ url_for('main.download') }}" class="btn">Descargar Reporte</a>
+                <a href="{{ url_for('main.dashboard') }}" class="btn">Volver al Inicio</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
